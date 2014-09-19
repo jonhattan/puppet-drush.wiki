@@ -27,7 +27,7 @@ Choose your release and proceed with the following instructions.
 ```bash
 RELEASE=el-6 # Change to el-5, el-7, fedora-19, fedora-20...
 rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-$RELEASE.noarch.rpm
-yum install puppet hiera
+yum install puppet
 ```
 
 You can find more information at [PuppetLabs Install Guide](https://docs.puppetlabs.com/guides/install_puppet/pre_install.html#next-install-puppet).
@@ -64,6 +64,7 @@ See [manifests/init.pp](../blob/master/manifests/init.pp) and [manifests/alias.p
 ```ruby
 class { 'drush':
   versions   => [6, 'master'],
+  ensure_extra_packages => true,
   extensions => ['registry_rebuild', 'drush_extras'],
   aliases    => {
     foo => {
