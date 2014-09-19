@@ -67,12 +67,12 @@ class { 'drush':
   extensions => ['registry_rebuild', 'drush_extras'],
   aliases    => {
     foo => {
-      docroot => '/var/www/foo/htdocs',
-      uri     => 'foo.local',
+      root => '/var/www/foo/htdocs',
+      uri  => 'foo.local',
     },
     bar => {
-      docroot => '/var/www/bar/htdocs',
-      uri     => 'bar.local',
+      root => '/var/www/bar/htdocs',
+      uri  => 'bar.local',
     },
   }
 }
