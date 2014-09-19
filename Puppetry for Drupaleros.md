@@ -49,7 +49,7 @@ puppet module install jonhattan/drush
 The most basic thing is to just include the class. It will install latest stable release of Drush 6.
 
 ```bash
-puppet apply -e "include drush"
+puppet apply -e "include composer; include drush"
 ```
 You can run it again to update Drush when a new release is available.
 
@@ -62,6 +62,7 @@ Below is example of a manifest. Tweak to your needs and once you're done save it
 See [manifests/init.pp](../blob/master/manifests/init.pp) and [manifests/alias.pp](../blob/master/manifests/alias.pp) for more detail on options accepted by drush class and the aliases definitions.
 
 ```ruby
+include composer
 class { 'drush':
   versions   => [6, 'master'],
   ensure_extra_packages => true,
