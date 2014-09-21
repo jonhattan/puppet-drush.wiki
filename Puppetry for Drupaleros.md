@@ -51,7 +51,6 @@ The most basic thing is to just include the classes. It will install latest stab
 ```bash
 puppet apply -e "include [php, drush]"
 ```
-You can run it again to update Drush when a new release is available.
 
 As a side effect it will install php5-fpm because of [Mayflower/php](https://github.com/Mayflower/puppet-php/blob/master/manifests/init.pp#L44) module defaults.
 
@@ -73,6 +72,7 @@ class { 'drush':
   require               => Class['php'],
   versions              => ['6', 'master'],
   default_version       => '6',
+  autoupdate            => true,
   ensure_extra_packages => true,
   extensions            => ['registry_rebuild', 'drush_extras'],
 }
@@ -87,3 +87,5 @@ drush::alias { 'bar':
   uri  => 'bar.local',
 }
 ```
+
+You can run it again to update Drush when a new release is available.
