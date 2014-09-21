@@ -70,10 +70,11 @@ class { 'php':
   pear => false,
 }
 class { 'drush':
-  require    => Class['php'],
-  versions   => [6, 'master'],
+  require               => Class['php'],
+  versions              => ['6', 'master'],
+  default_version       => '6',
   ensure_extra_packages => true,
-  extensions => ['registry_rebuild', 'drush_extras'],
+  extensions            => ['registry_rebuild', 'drush_extras'],
 }
 
 drush::alias { 'foo':
