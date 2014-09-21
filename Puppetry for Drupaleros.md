@@ -35,7 +35,7 @@ You can find more information at [PuppetLabs Install Guide](https://docs.puppetl
 
 ## Install Puppet modules
 
-Once Puppet is installed, we need to download Composer and Drush modules.
+Once Puppet is installed, we need to download PHP and Drush modules. PHP module is responsible of Composer installation.
 
 ```bash
 puppet module install tPl0ch/composer
@@ -46,12 +46,14 @@ puppet module install jonhattan/drush
 
 ### Basic setup
 
-The most basic thing is to just include the class. It will install latest stable release of Drush 6.
+The most basic thing is to just include the classes. It will install latest stable release of Drush 6.
 
 ```bash
-puppet apply -e "include composer; include drush"
+puppet apply -e "include [php, drush]"
 ```
 You can run it again to update Drush when a new release is available.
+
+As a side effect it will install php5-fpm because of [Mayflower/php](https://github.com/Mayflower/puppet-php/blob/master/manifests/init.pp#L44) module defaults.
 
 ### Advanced setup
 
@@ -59,23 +61,28 @@ You may want to tweak the module defaults or provide it with extra data. This in
 
 Below is example of a manifest. Tweak to your needs and once you're done save it to `drush.pp` (or whatever) and run `puppet apply drush.pp`.
 
-See [manifests/init.pp](../blob/master/manifests/init.pp) and [manifests/alias.pp](../blob/master/manifests/alias.pp) for more detail on options accepted by drush class and the aliases definitions.
+See [manifests/init.pp](https://github.com/jonhattan/puppet-drush/blob/master/manifests/init.pp) and [manifests/alias.pp](https://github.com/jonhattan/puppet-drush/blob/master/manifests/alias.pp) for more detail on options accepted by drush class and the aliases definitions.
 
 ```ruby
-include composer
+class { 'php':
+  fpm  => false,
+  dev  => false,
+  pear => false,
+}
 class { 'drush':
+  require    => Class['php'],
   versions   => [6, 'master'],
   ensure_extra_packages => true,
   extensions => ['registry_rebuild', 'drush_extras'],
-  aliases    => {
-    foo => {
-      root => '/var/www/foo/htdocs',
-      uri  => 'foo.local',
-    },
-    bar => {
-      root => '/var/www/bar/htdocs',
-      uri  => 'bar.local',
-    },
-  }
+}
+
+drush::alias { 'foo':
+  root => '/var/www/foo/htdocs',
+  uri  => 'foo.local',
+}
+
+drush::alias { 'bar':
+  root => '/var/www/bar/htdocs',
+  uri  => 'bar.local',
 }
 ```
