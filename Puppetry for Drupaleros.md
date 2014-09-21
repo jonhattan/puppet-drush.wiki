@@ -15,7 +15,7 @@ Choose your release and proceed with the following instructions.
 ```bash
 RELEASE=wheezy # Change to squeeze, lucid, precise, trusty ...
 wget https://apt.puppetlabs.com/puppetlabs-release-$RELEASE.deb
-dpkg -i puppetlabs-release-precise.deb
+dpkg -i puppetlabs-release-$RELEASE.deb
 apt-get update
 apt-get install puppet
 ```
