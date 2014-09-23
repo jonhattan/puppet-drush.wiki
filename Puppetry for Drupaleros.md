@@ -38,7 +38,7 @@ You can find more information at [PuppetLabs Install Guide](https://docs.puppetl
 Once Puppet is installed, we need to download PHP and Drush modules. PHP module is responsible of Composer installation.
 
 ```bash
-puppet module install tPl0ch/composer
+puppet module install Mayflower/php
 puppet module install jonhattan/drush
 ```
 
