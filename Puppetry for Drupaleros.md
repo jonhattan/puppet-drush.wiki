@@ -64,9 +64,10 @@ See [manifests/init.pp](https://github.com/jonhattan/puppet-drush/blob/master/ma
 
 ```ruby
 class { 'php':
-  fpm  => false,
-  dev  => false,
-  pear => false,
+  manage_repos => false,
+  fpm          => false,
+  dev          => false,
+  pear         => false,
 }
 class { 'drush':
   require               => Class['php'],
