@@ -72,7 +72,7 @@ class { 'php':
 class { 'drush':
   require               => Class['php'],
   versions              => ['6', 'master'],
-  default_version       => '6',
+  default_version       => 'master',
   autoupdate            => true,
   ensure_extra_packages => true,
   extensions            => ['registry_rebuild', 'drush_extras'],
