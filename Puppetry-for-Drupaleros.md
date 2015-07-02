@@ -13,7 +13,7 @@ First we need to install Puppet. Packages provided by distros are outdated, but 
 Choose your release and proceed with the following instructions.
 
 ```bash
-RELEASE=wheezy # Change to squeeze, lucid, precise, trusty ...
+RELEASE=jessie # Change to squeeze, lucid, precise, trusty ...
 wget https://apt.puppetlabs.com/puppetlabs-release-$RELEASE.deb
 dpkg -i puppetlabs-release-$RELEASE.deb
 apt-get update
@@ -25,7 +25,7 @@ apt-get install puppet
 Choose your release and proceed with the following instructions.
 
 ```bash
-RELEASE=el-6 # Change to el-5, el-7, fedora-19, fedora-20...
+RELEASE=el-7 # Change to el-5, el-7, fedora-19, fedora-20...
 rpm -ivh http://yum.puppetlabs.com/puppetlabs-release-$RELEASE.noarch.rpm
 yum install puppet
 ```
@@ -46,13 +46,13 @@ puppet module install jonhattan/drush
 
 ### Basic setup
 
-The most basic thing is to just include the classes. It will install latest stable release of Drush 6.
+The most basic thing is to just include the classes. It will install latest stable release of Drush 7.
 
 ```bash
 puppet apply -e "include [php, drush]"
 ```
 
-As a side effect it will install php5-fpm because of [Mayflower/php](https://github.com/Mayflower/puppet-php/blob/master/manifests/init.pp#L44) module defaults.
+As a side effect it will install php5-fpm because of [Mayflower/php](https://github.com/Mayflower/puppet-php/blob/master/manifests/init.pp#L39) module defaults.
 
 ### Advanced setup
 
@@ -60,7 +60,7 @@ You may want to tweak the module defaults or provide it with extra data. This in
 
 Below is example of a manifest. Tweak to your needs and once you're done save it to `drush.pp` (or whatever) and run `puppet apply drush.pp`.
 
-See [manifests/init.pp](https://github.com/jonhattan/puppet-drush/blob/master/manifests/init.pp) and [manifests/alias.pp](https://github.com/jonhattan/puppet-drush/blob/master/manifests/alias.pp) for more detail on options accepted by drush class and the aliases definitions.
+See [manifests/init.pp](https://github.com/jonhattan/puppet-drush/blob/master/manifests/init.pp) and [manifests/alias.pp](https://github.com/jonhattan/puppet-drush/blob/master/manifests/alias.pp) for more detail on options accepted by `drush` class and the aliases definitions.
 
 ```ruby
 class { 'php':
@@ -71,11 +71,11 @@ class { 'php':
 }
 class { 'drush':
   require               => Class['php'],
-  versions              => ['6', 'master'],
+  versions              => ['7', 'master'],
   default_version       => 'master',
   autoupdate            => true,
   ensure_extra_packages => true,
-  extensions            => ['registry_rebuild', 'drush_extras'],
+  extensions            => ['registry_rebuild', 'drush_extras', 'settingsphp'],
 }
 
 drush::alias { 'foo':
