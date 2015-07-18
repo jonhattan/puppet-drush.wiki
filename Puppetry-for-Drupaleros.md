@@ -1,6 +1,6 @@
 ## Introduction
 
-This instructions are indicated for people that don't have the time or the need to learn Puppet, but wants to benefit from the facilities provided by this repo to install and manage several versions of Drush system-wide.
+This instructions are indicated for people that don't have the time or the need to learn [Puppet](https://puppetlabs.com/), but wants to benefit from the facilities provided by this repo to install and manage several versions of [Drush](http://drush.org) system-wide.
 
 All instructions below are intended to be run as root user.
 
@@ -35,7 +35,7 @@ You can find more information at [PuppetLabs Install Guide](https://docs.puppetl
 
 ## Install Puppet modules
 
-Once Puppet is installed, we need to download PHP and Drush modules. PHP module is responsible of Composer installation.
+Once Puppet is installed, we need to download PHP and Drush modules. PHP module is responsible of installing Composer.
 
 ```bash
 puppet module install mayflower/php
@@ -44,23 +44,9 @@ puppet module install jonhattan/drush
 
 ## Install Drush
 
-### Basic setup
+The most basic thing is to just instruct Puppet to include the classes (`puppet apply -e "include [php, drush]"`), but is has the undesired side effect of installing `php5-fpm` package because of [Mayflower/php](https://github.com/Mayflower/puppet-php/blob/master/manifests/init.pp#L39) module defaults.
 
-The most basic thing is to just include the classes. It will install latest stable release of Drush 7.
-
-```bash
-puppet apply -e "include [php, drush]"
-```
-
-As a side effect it will install php5-fpm because of [Mayflower/php](https://github.com/Mayflower/puppet-php/blob/master/manifests/init.pp#L39) module defaults.
-
-### Advanced setup
-
-You may want to tweak the module defaults or provide it with extra data. This information can be passed inline to `puppet apply` but it's preferable to create a manifest file for clarity.
-
-Below is example of a manifest. Tweak to your needs and once you're done save it to `drush.pp` (or whatever) and run `puppet apply drush.pp`.
-
-See [manifests/init.pp](https://github.com/jonhattan/puppet-drush/blob/master/manifests/init.pp) and [manifests/alias.pp](https://github.com/jonhattan/puppet-drush/blob/master/manifests/alias.pp) for more detail on options accepted by `drush` class and the aliases definitions.
+So we need a Puppet manifest to tweak the module defaults and eventually provide it with extra data. Here's how a manifest looks like:
 
 ```ruby
 class { 'php':
@@ -75,7 +61,7 @@ class { 'drush':
   default_version       => 'master',
   autoupdate            => true,
   ensure_extra_packages => true,
-  extensions            => ['registry_rebuild', 'drush_extras', 'settingsphp'],
+  extensions            => ['drush_extras', 'registry_rebuild', 'settingsphp'],
 }
 
 drush::alias { 'foo':
@@ -89,4 +75,6 @@ drush::alias { 'bar':
 }
 ```
 
-You can run it again to update Drush when a new release is available.
+See [manifests/init.pp](https://github.com/jonhattan/puppet-drush/blob/master/manifests/init.pp) and [manifests/alias.pp](https://github.com/jonhattan/puppet-drush/blob/master/manifests/alias.pp) for more detail on options accepted by `drush` class and the aliases definitions.
+
+To proceed, copy the manifest code to a file, tweak it to your needs and once you're done, save it to `drush.pp` (or whatever) and run `puppet apply drush.pp`.
